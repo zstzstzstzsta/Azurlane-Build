@@ -171,13 +171,13 @@ VALIDATE_MOD_PATCH() {
 
 # 获取Release版本列表
 GET_ALL_RELEASES() {
-    curl -s "https://api.github.com/repos/JMBQ/azurlane/releases" | jq -r '.[].tag_name' 2>/dev/null
+    curl -s "https://api.github.com/repos/JMBQ01/azurlan/releases" | jq -r '.[].tag_name' 2>/dev/null
 }
 
 # 动态获取指定版本的下载链接与匹配的临时文件名
 GET_RELEASE_DOWNLOAD_INFO() {
     local TARGET_VERSION=$1
-    local API_RESPONSE=$(curl -s "https://api.github.com/repos/JMBQ/azurlane/releases/tags/${TARGET_VERSION}")
+    local API_RESPONSE=$(curl -s "https://api.github.com/repos/JMBQ01/azurlan/releases/tags/${TARGET_VERSION}")
     
     local LINK=$(echo "${API_RESPONSE}" | jq -r '.assets[] | select(.name | contains(".rar")) | .browser_download_url' | head -n 1)
     local SUFFIX="rar"
@@ -231,8 +231,8 @@ TRY_MOD_VERSION() {
 
 # 下载 Mod Patch 文件并解压
 DOWNLOAD_MOD_MENU() {
-    local OWNER="JMBQ"
-    local REPO="azurlane"
+    local OWNER="JMBQ01"
+    local REPO="azurlan"
     local FILENAME="MOD_MENU.rar"
 
     echo "正在下载MOD补丁..."
