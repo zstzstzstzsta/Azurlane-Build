@@ -333,7 +333,7 @@ DOWNLOAD_APK() {
     if [ "${BUILD_TYPE}" = "XAPK" ]; then
         # XAPK模式下载逻辑
         echo "正在使用apkeep下载XAPK..."
-        "${DOWNLOAD_DIR}/apkeep" -a "${GAME_BUNDLE_ID}" -d apk-pure "${DOWNLOAD_DIR}/"
+        "${DOWNLOAD_DIR}/apkeep" -a "${GAME_BUNDLE_ID}" -d apk-pure -o acknowledge_dangers=true "${DOWNLOAD_DIR}/"
         if [ $? -ne 0 ]; then
             echo "XAPK 下载失败！"
             exit 1
